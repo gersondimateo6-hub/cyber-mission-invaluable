@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber Mission</title>
+<style>
+body {
+ background: #000;
+ color: #00ff41;
+ font-family: monospace;
+ padding: 20px;
+}
+h1 {
+ color: #ff3030;
+ text-align: center;
+}
+#count {
+ font-size: 65px;
+ text-align: center;
+ color: red;
+}
+#logs {
+ height: 260px;
+ overflow: hidden;
+ overflow-wrap: anywhere;
+}
+progress {
+ width: 100%;
+ accent-color: lime;
+}
+</style>
+</head>
+<body>
+<h1>⚠ CYBER MISSION ⚠</h1>
+<p>PROTOCOL: X-09</p>
+<div id="logs"></div>
+<div id="count">8</div>
+<progress id="bar" max="100" value="0"></progress>
+
+<script>
+let start = Date.now();
+let finished = false;
+
+document.addEventListener("click", () => {
+ if (!finished) navigator.vibrate?.([200,100,200]);
+}, {once:true});
+
+let timer = setInterval(() => {
+ let elapsed = Date.now() - start;
+ let remaining = Math.max(0,8-Math.floor(elapsed/1000));
+ count.textContent = remaining;
+ bar.value = Math.min(100,elapsed/80);
+
+ logs.textContent += "\n[OK] 0x" +
+ Math.random().toString(16).slice(2) +
+ " // NODE_" + Math.floor(Math.random()*999);
+
+ logs.style.whiteSpace = "pre-wrap";
+ logs.scrollTop = logs.scrollHeight;
+
+ if(elapsed >= 8000){
+  finished = true;
+  clearInterval(timer);
+  navigator.vibrate?.(0);
+  document.body.innerHTML =
+  "<h1>Tu cuenta ha sido tranferida a otro dispositivo exitosamente</h1><h2>finalizando procedimiento...</h2><p>Se accedió a tu teléfono exitosamente</p>";
+ }
+},100);
+</script>
+</body>
+</html>
